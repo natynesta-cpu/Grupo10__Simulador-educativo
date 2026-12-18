@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Simulador de etiquetas de audio · Gemini 3.8 Flash TTS</title>
+<meta name="claude:search" content="Simulador educativo interactivo para estudiantes de Profesorado en Ciencias Económicas. Se edita un guion, se elige un estilo de entrega, se insertan etiquetas de audio y se ve una línea de tiempo y la solicitud JSON de Gemini 3.8 Flash TTS. Parecido a un editor de guiones de locución.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f6f7fb;--card:#fff;--tx:#1d2433;--mu:#5d6679;--bd:#d9deea;--ac:#3b5bdb;--ac2:#e8edff;--ok:#1b7f4b;--wa:#b4540a;--er:#c92a2a;--code:#f0f2f8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12151d;--card:#1b2030;--tx:#e8ebf4;--mu:#9aa3b8;--bd:#2f3650;--ac:#8fa6ff;--ac2:#262e4d;--ok:#5fd394;--wa:#f0a35c;--er:#ff8787;--code:#141826}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:980px;margin:0 auto;padding:clamp(10px,3vw,20px)}
+img,pre,textarea,select{max-width:100%}
+h1{font-size:clamp(1.15rem,4.5vw,1.5rem);line-height:1.25;margin:.2em 0}h2{font-size:1.05rem;margin:0 0 .5em}
+.sub{color:var(--mu);margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.grid>*,.card{min-width:0}
+select,textarea{font-size:16px}
+button{min-height:40px}
+pre{white-space:pre;-webkit-overflow-scrolling:touch}
+@media (max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.card{padding:12px}}
+@media (max-width:520px){
+ .row button{flex:1 1 calc(50% - 6px)}
+ .row .radio{flex:1 1 100%}
+ .seg{flex-basis:100%}
+ .stats{gap:6px}.stat b{font-size:1rem}.stat span{font-size:.7rem}
+ pre{font-size:.72rem}
+}
+@media (min-width:1100px){body{font-size:17px}}
+label{display:block;font-weight:600;margin:8px 0 4px}
+select,textarea{width:100%;padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit}
+textarea{min-height:130px;resize:vertical}
+button{font:inherit;border:1px solid var(--bd);background:var(--ac2);color:var(--tx);padding:6px 10px;border-radius:8px;cursor:pointer}
+button.pri{background:var(--ac);color:#fff;border-color:var(--ac)}
+button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.radio{display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:4px 0}
+.radio input{margin-top:5px}
+.tl{display:flex;flex-wrap:wrap;gap:4px;align-items:stretch;min-height:64px}
+.seg{flex:1 1 90px;border-radius:8px;padding:6px 8px;font-size:.85rem;background:var(--ac2);border:1px solid var(--bd);position:relative}
+.seg.bad{background:color-mix(in srgb,var(--er) 18%,transparent);border-color:var(--er)}
+.seg small{display:block;color:var(--mu)}
+.ev{flex:0 0 auto;border-radius:20px;padding:6px 10px;font-size:.8rem;font-weight:700;border:1px dashed var(--ac);color:var(--ac);align-self:center}
+.ev.pause{border-color:var(--mu);color:var(--mu)}
+.energy{height:6px;border-radius:3px;background:var(--ac);margin-top:4px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.stat{background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:6px 8px;text-align:center}
+.stat b{display:block;font-size:1.2rem}.stat span{font-size:.75rem;color:var(--mu)}
+pre{background:var(--code);border:1px solid var(--bd);border-radius:8px;padding:10px;overflow-x:auto;font-size:.8rem;margin:0}
+ul.w{margin:8px 0 0;padding-left:1.1em}ul.w li{margin:3px 0}
+.ok{color:var(--ok)}.wa{color:var(--wa)}.er{color:var(--er)}
+.note{font-size:.85rem;color:var(--mu)}
+details summary{cursor:pointer;font-weight:600}
+code{background:var(--code);padding:1px 5px;border-radius:4px}
+</style>
+</head>
+<body>
+<main>
+<h1>Simulador: etiquetas de audio en Gemini 3.8 Flash TTS</h1>
+<p class="sub">Tecnologías gestionables · Profesorado en Ciencias Económicas. Preparás el guion de una clase en audio y probás cómo cambia la entrega según tres variables.</p>
+
+<details class="card" open>
+<summary>Propósito y qué vas a explorar</summary>
+<p><b>Propósito:</b> comprender que, en la generación de voz con IA, el resultado depende de cómo se estructura la instrucción (guion + estilo + eventos vocales), y no solo del texto. Es una competencia para producir materiales accesibles y gestionar herramientas de IA en el aula.</p>
+<p><b>Variables:</b> <b>(1)</b> estilo de entrega (<code>speech_metadata.style</code>), <b>(2)</b> etiquetas inline de eventos vocales, como <code>&lt;short pause&gt;</code> o <code>&lt;laugh&gt;</code>, y <b>(3)</b> dónde ubicás la instrucción: en el campo de estilo o dentro del texto.</p>
+<p class="note">Según la documentación de Google, el modelo trata el texto como una transcripción literal: las indicaciones escritas dentro del texto pueden leerse en voz alta, y las etiquetas entre corchetes del modelo 3.1 (como <code>[whispers]</code>) pasan a ser estilo o eventos con ángulos. Esta página es una <b>simulación didáctica</b>: no llama al modelo real.</p>
+</details>
+
+<div class="grid">
+<section class="card">
+<h2>1 · Guion y variables</h2>
+<label for="txt">Guion (transcripción)</label>
+<textarea id="txt">Buen día a todos. Hoy vamos a hablar de inflación. Cuando los precios suben de forma sostenida, el poder adquisitivo de los salarios cae. Pensemos en una familia de Posadas que compra lo mismo cada mes. ¿Cuánto más paga hoy que hace un año?</textarea>
+<label>Insertar evento vocal en el cursor (variable 2)</label>
+<div class="row" id="tags"></div>
+<label>Pausas automáticas según la puntuación</label>
+<div class="row">
+<label class="radio"><input type="checkbox" id="pc" checked><span>Cierre (. ? ! …)</span></label>
+<label class="radio"><input type="checkbox" id="pm" checked><span>Punto y coma, dos puntos</span></label>
+<label class="radio"><input type="checkbox" id="pk" checked><span>Comas</span></label>
+</div>
+<div class="row"><button class="pri" id="autoP">Agregar &lt;short pause&gt;</button><button id="noP">Quitar pausas</button></div>
+<p class="note">Omite decimales (3,5), abreviaturas (Sr., etc.), el final del texto y los signos que ya tienen pausa.</p>
+<label for="sty">Estilo de entrega (variable 1)</label>
+<select id="sty">
+<option value="neutro">Neutro</option>
+<option value="didáctico">Cálido y didáctico</option>
+<option value="enérgico">Enérgico y motivador</option>
+<option value="formal">Serio e institucional</option>
+<option value="susurro">Susurrado, íntimo</option>
+</select>
+<label>Ubicación de la instrucción de estilo (variable 3)</label>
+<label class="radio"><input type="radio" name="pl" value="meta" checked><span>En <code>speech_metadata.style</code> (recomendado para 3.8)</span></label>
+<label class="radio"><input type="radio" name="pl" value="inline"><span>Dentro del texto: «Decí con tono…:» (error frecuente)</span></label>
+<div class="row"><button class="pri" id="play">▶ Escuchar aproximación</button><button id="stop">■ Detener</button></div>
+<p class="note" id="vozinfo"></p>
+</section>
+
+<section class="card">
+<h2>2 · Lo que recibe el modelo</h2>
+<div class="tl" id="tl" aria-live="polite"></div>
+<div class="stats">
+<div class="stat"><b id="sDur">0 s</b><span>duración estimada</span></div>
+<div class="stat"><b id="sEv">0</b><span>eventos vocales</span></div>
+<div class="stat"><b id="sWords">0</b><span>palabras habladas</span></div>
+</div>
+<ul class="w" id="warn"></ul>
+</section>
+</div>
+
+<section class="card">
+<h2>3 · Solicitud simplificada (generateContent)</h2>
+<pre id="json"></pre>
+</section>
+
+<section class="card">
+<h2>Para trabajar y debatir</h2>
+<ol>
+<li>Con la instrucción «dentro del texto», ¿qué parte del guion se cuela en la transcripción? ¿Qué problema genera en un material para estudiantes?</li>
+<li>Agregá eventos vocales en tres lugares distintos. ¿Cuándo ayudan a la comprensión y cuándo distraen?</li>
+<li>Comparación: ¿qué estilo elegirías para una clase de repaso, un aviso institucional y un audio de accesibilidad? Justificá en términos de destinatarios y objetivos.</li>
+</ol>
+</section>
+</main>
+
+<script>
+const EVENTS=[['<laugh>','risa','ev'],['<sigh>','suspiro','ev'],['<cough>','tos','ev'],['<breath>','respiración','ev'],['<short pause>','pausa corta','pause']];
+const STYLES={
+ neutro:{label:'Neutro',rate:1,pitch:1,e:40,desc:'Entrega pareja, sin énfasis particular.'},
+ 'didáctico':{label:'Cálido y didáctico',rate:.92,pitch:1.05,e:60,desc:'Ritmo pausado, tono cercano, pensado para explicar.'},
+ 'enérgico':{label:'Enérgico y motivador',rate:1.15,pitch:1.2,e:90,desc:'Ritmo ágil, mayor variación tonal.'},
+ formal:{label:'Serio e institucional',rate:.95,pitch:.9,e:30,desc:'Tono grave, contenido, sin adornos.'},
+ susurro:{label:'Susurrado, íntimo',rate:.85,pitch:.95,e:20,desc:'Volumen bajo, cercanía.'}
+};
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const txt=$('txt'),sty=$('sty');
+const place=()=>document.querySelector('input[name=pl]:checked').value;
+const evRe=/(<(?:laugh|sigh|cough|breath|short pause)>)/g;
+
+EVENTS.forEach(([t,l])=>{const b=document.createElement('button');b.textContent=l;b.title=t;b.onclick=()=>{
+ const s=txt.selectionStart,e=txt.selectionEnd,v=txt.value;
+ const pre=v.slice(0,s),post=v.slice(e);
+ const ins=(pre&&!/\s$/.test(pre)?' ':'')+t+(post&&!/^\s/.test(post)?' ':'');
+ txt.value=pre+ins+post;txt.focus();const p=(pre+ins).length;txt.setSelectionRange(p,p);render();};
+ $('tags').appendChild(b);});
+
+const ABR=/(?:^|[\s(])(Sr|Sra|Srta|Dr|Dra|Lic|Prof|Ing|Cdor|etc|ej|pág|cap|Av|Dpto|vs)$/i;
+function autoPause(){
+ const on={c:$('pc').checked,m:$('pm').checked,k:$('pk').checked};
+ const v=txt.value;
+ txt.value=v.replace(/([.!?;:,…]+)(?=\s|$)(?!\s*<short pause>)/g,(m,g,off,all)=>{
+  const rest=all.slice(off+m.length);
+  if(!rest.trim())return m;
+  const before=all.slice(0,off);
+  if(m==='.'&&ABR.test(before))return m;
+  const k=/[.!?…]/.test(g)?'c':/[;:]/.test(g)?'m':'k';
+  return on[k]?m+' <short pause>':m;
+ });
+ render();
+}
+function quitarPausas(){txt.value=txt.value.replace(/\s*<short pause>/g,'');render();}
+$('autoP').onclick=autoPause;$('noP').onclick=quitarPausas;
+function model(){
+ const st=STYLES[sty.value],inline=place()==='inline';
+ let text=txt.value;
+ const spoken=inline?`Decí con tono ${st.label.toLowerCase()}: `:'';
+ return {st,inline,spoken,text,full:spoken+text};
+}
+function words(s){return (s.match(/[\p{L}\p{N}]+/gu)||[]).length}
+
+function render(){
+ const m=model(),tl=$('tl');tl.innerHTML='';
+ let nW=0,nE=0,nV=0,dur=0;
+ if(m.inline){tl.insertAdjacentHTML('beforeend',`<div class="seg bad" style="flex-grow:${words(m.spoken)}"><small>se lee en voz alta</small>${esc(m.spoken)}</div>`);nW+=words(m.spoken);dur+=words(m.spoken)/2.6;}
+ m.text.split(evRe).forEach(p=>{
+  if(!p.trim())return;
+  const ev=EVENTS.find(e=>e[0]===p);
+  if(ev){nE++;if(ev[2]!=='pause')nV++;dur+=ev[2]==='pause'?.4:.7;tl.insertAdjacentHTML('beforeend',`<span class="ev ${ev[2]}" title="${esc(p)}">${esc(p)}</span>`);}
+  else{const w=words(p);nW+=w;dur+=w/2.6/m.st.rate;
+   tl.insertAdjacentHTML('beforeend',`<div class="seg" style="flex-grow:${Math.max(w,1)}"><small>${w} palabras</small>${esc(p.trim())}<div class="energy" style="width:${m.st.e}%"></div></div>`);}
+ });
+ $('sDur').textContent=dur.toFixed(1)+' s';$('sEv').textContent=nE;$('sWords').textContent=nW;
+ // JSON
+ const part={text:m.full,speech_metadata:{speaker:'docente',style:m.inline?'':m.st.label}};
+ $('json').textContent=JSON.stringify({model:'gemini-3.8-flash-tts',contents:[{parts:[part]}]},null,2);
+ // advertencias
+ const w=[];
+ if(m.inline)w.push(['er','La instrucción de estilo quedó dentro del texto. El modelo toma el texto como transcripción literal, por lo que puede pronunciarla. Pasala a speech_metadata.style.']);
+ else w.push(['ok',`Estilo en el campo correcto: «${m.st.label}». ${m.st.desc}`]);
+ if(/\[[a-záéíóú ]{3,20}\]/i.test(m.text))w.push(['wa','Detecté etiquetas entre corchetes, que son del formato 3.1. En 3.8 usá <laugh>, <sigh>, <cough>, <breath>, <short pause>, y poné estilos como el susurro en style.']);
+ const bad=(m.text.match(/<[^>]*>/g)||[]).filter(t=>!EVENTS.some(e=>e[0]===t));
+ if(bad.length)w.push(['wa',`Etiqueta no reconocida en este simulador: ${esc(bad[0])}`]);
+ if(nV>0&&nW/nV<12)w.push(['wa','Muchos eventos vocales (risas, suspiros, etc.) para tan poco texto: suena artificial y distrae del contenido.']);
+ if((txt.value.match(/<short pause>/g)||[]).length>nW/4)w.push(['wa','Hay muchas pausas cortas seguidas de pocas palabras: el audio puede sonar entrecortado. Probá desactivar las comas.']);
+ if(nE===0)w.push(['wa','Probá insertar al menos una pausa corta antes de la pregunta final: ayuda a que el oyente piense.']);
+ $('warn').innerHTML=w.map(([c,t])=>`<li class="${c}">${t}</li>`).join('');
+}
+
+// Aproximación con el sintetizador del navegador (no es Gemini)
+let timer=null;
+function stopAll(){clearTimeout(timer);speechSynthesis&&speechSynthesis.cancel();}
+function play(){
+ if(!('speechSynthesis' in window)){$('vozinfo').textContent='Tu navegador no ofrece síntesis de voz.';return;}
+ stopAll();const m=model();
+ const queue=[];
+ if(m.inline)queue.push({t:m.spoken});
+ m.text.split(evRe).forEach(p=>{if(!p.trim())return;const ev=EVENTS.find(e=>e[0]===p);queue.push(ev?{gap:ev[2]==='pause'?400:700}:{t:p});});
+ const voices=speechSynthesis.getVoices();
+ const v=voices.find(x=>/es[-_]AR/i.test(x.lang))||voices.find(x=>/^es/i.test(x.lang));
+ const run=()=>{const q=queue.shift();if(!q)return;
+  if(q.gap){timer=setTimeout(run,q.gap);return;}
+  const u=new SpeechSynthesisUtterance(q.t);u.lang=v?v.lang:'es-AR';if(v)u.voice=v;
+  u.rate=m.st.rate;u.pitch=m.st.pitch;u.volume=sty.value==='susurro'?.35:1;u.onend=run;speechSynthesis.speak(u);};
+ $('vozinfo').textContent='Aproximación con la voz de tu dispositivo: cambia ritmo, tono y pausas, pero no reproduce risas ni suspiros ni la calidad real de Gemini.';
+ run();
+}
+$('play').onclick=play;$('stop').onclick=stopAll;
+[txt,sty].forEach(e=>e.addEventListener('input',render));
+document.querySelectorAll('input[name=pl]').forEach(r=>r.addEventListener('change',render));
+render();
+</script>
+</body>
+</html>
